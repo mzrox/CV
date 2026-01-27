@@ -31,6 +31,11 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
+  const roles = ['Dynamic Developer', 'AI Agent Creator', 'Full-Stack Engineer', 'Problem Solver'];
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -41,6 +46,27 @@ export default function Home() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentRole.length) {
+          setDisplayText(currentRole.slice(0, displayText.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), 1500);
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(currentRole.slice(0, displayText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, isDeleting ? 50 : 100);
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, roleIndex]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -125,6 +151,12 @@ export default function Home() {
   ];
 
   const projects = [
+    {
+      name: 'PipzHub – Trading Signals Platform',
+      tech: 'Next.js, React, Tailwind CSS',
+      description: 'Automated trading signals platform providing market insights for novice and experienced traders. Features subscription tiers, dark/light mode, and responsive design.',
+      github: 'https://www.pipzhub.com/'
+    },
     {
       name: 'QPOLL – Voting App',
       tech: 'Flutter, Firebase, Supabase',
@@ -346,7 +378,7 @@ export default function Home() {
               
               <div className="relative inline-block">
                 <p className="text-lg sm:text-2xl md:text-3xl font-semibold text-slate-700 dark:text-slate-200 mb-4 sm:mb-6 relative z-10 px-2">
-                  Dynamic Developer
+                  {displayText}<span className="typewriter-cursor">|</span>
                 </p>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 blur-lg rounded-lg"></div>
               </div>

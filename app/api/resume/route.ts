@@ -477,6 +477,13 @@ export async function GET() {
             <h2 class="section-title">FEATURED PROJECTS</h2>
             <div class="projects-grid">
                 <div class="project-item">
+                    <div class="project-title">PipzHub - Trading Signals Platform</div>
+                    <div class="project-tech">Next.js • React • Tailwind CSS</div>
+                    <div class="project-description">
+                        Automated trading signals platform for novice and experienced traders. Features subscription tiers, dark/light mode, and responsive design.
+                    </div>
+                </div>
+                <div class="project-item">
                     <div class="project-title">QPOLL - Voting Application</div>
                     <div class="project-tech">Flutter • Firebase • Supabase</div>
                     <div class="project-description">
