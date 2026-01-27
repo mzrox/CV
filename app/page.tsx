@@ -60,17 +60,24 @@ export default function Home() {
     languages: ['Python', 'C++', 'C#', 'Java', 'JavaScript', 'Dart', 'Solidity'],
     frameworks: ['React', 'Next.js', 'Node.js', 'Express.js', 'Flask', 'Flutter'],
     databases: ['SQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Supabase'],
-    webTech: ['Shopify Liquid', 'EJS', 'SEO Optimization', 'Responsive Design', 'API Integration'],
-    other: ['AI Model Development', 'Blockchain', 'Google Apps Script', 'UI/UX Design', '3D Animation']
+    webTech: ['Shopify', 'WordPress', 'Shopify Liquid', 'EJS', 'SEO Optimization', 'Responsive Design', 'API Integration'],
+    other: ['AI Agent Creation', 'AI Model Development', 'Blockchain', 'Google Apps Script', 'UI/UX Design', '3D Animation']
   };
 
   const experience = [
     {
+      company: 'WeSolvd — Johar Town, Lahore',
+      role: 'Dynamic Developer',
+      period: '2025 - Present',
+      description: 'Building anything and everything across any stack and platform. Developing AI agents, Shopify stores, WordPress sites, and full-stack web applications. Embracing a multi-stack philosophy to deliver versatile solutions for diverse client needs.',
+      current: true
+    },
+    {
       company: 'Osintleak',
       role: 'Project Lead & Python Developer',
-      period: '2025 - Present',
-      description: 'Leading project development and creating bots, tools, and dashboards for easier management. Developing automation solutions and overseeing technical implementations.',
-      current: true
+      period: '2025',
+      description: 'Led project development and created bots, tools, and dashboards for easier management. Developed automation solutions and oversaw technical implementations.',
+      current: false
     },
     {
       company: 'Hired Support',
@@ -87,13 +94,6 @@ export default function Home() {
       current: false
     },
     {
-      company: 'University',
-      role: 'Teaching Assistant',
-      period: '2022 - 2025',
-      description: 'Assisted in teaching Python, Java, and C++ to junior students. Supported debugging, project development, and coding best practices.',
-      current: true
-    },
-    {
       company: 'Freelance',
       role: 'Graphic Designer',
       period: '2017 - 2024',
@@ -106,9 +106,9 @@ export default function Home() {
     {
       degree: 'Bachelor of Science in Computer Science',
       institution: 'Riphah International University',
-      period: '2022 - 2026',
+      period: '2022 - 2025',
       gpa: '3.94 / 4.00',
-      current: true
+      current: false
     },
     {
       degree: 'ICS',
@@ -272,8 +272,11 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Main Content - shifts right when sidebar is visible */}
+      <div className={`transition-all duration-500 ${isScrolled ? 'sm:ml-48' : 'sm:ml-0'}`}>
+
       {/* Hero Section */}
-      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden py-24 sm:py-20">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-10 left-4 sm:top-20 sm:left-20 w-32 h-32 sm:w-72 sm:h-72 bg-blue-400/20 rounded-full blur-3xl animate-pulse"></div>
@@ -343,14 +346,14 @@ export default function Home() {
               
               <div className="relative inline-block">
                 <p className="text-lg sm:text-2xl md:text-3xl font-semibold text-slate-700 dark:text-slate-200 mb-4 sm:mb-6 relative z-10 px-2">
-                  Full-Stack Developer
+                  Dynamic Developer
                 </p>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 blur-lg rounded-lg"></div>
               </div>
               
               <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed px-4">
-                Final-year CS student with <span className="font-bold text-blue-600">CGPA 3.94</span>, passionate about creating innovative solutions 
-                with expertise in <span className="font-semibold text-indigo-600">React, Python, AI</span>, and modern web technologies.
+                CS graduate with <span className="font-bold text-blue-600">CGPA 3.94</span>, passionate about creating innovative solutions
+                across <span className="font-semibold text-indigo-600">any stack and platform</span> — from AI agents and Shopify to React and Python.
               </p>
             </div>
 
@@ -432,11 +435,10 @@ export default function Home() {
               <CardContent className="p-6 sm:p-8 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
                 <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors duration-300">
-                  Final-year Computer Science student (<span className="font-bold text-blue-600 group-hover:text-blue-700 transition-colors">CGPA 3.94</span>) with strong full-stack development skills, 
-                  a proven track record in UI/UX design, and experience across multiple programming languages 
-                  including <span className="font-semibold text-indigo-600 group-hover:text-indigo-700 transition-colors">React, Next.js, Python, C++, C#, Java</span>, PostgreSQL, MongoDB, Firebase, SQL, 
-                  AI model development, Flask, and Flutter. Skilled in both front-end and back-end development 
-                  with additional expertise in <span className="font-semibold text-purple-600 group-hover:text-purple-700 transition-colors">automation, SEO, and e-commerce workflows</span>.
+                  Computer Science graduate (<span className="font-bold text-blue-600 group-hover:text-blue-700 transition-colors">CGPA 3.94</span>) and Dynamic Developer at WeSolvd with strong full-stack development skills
+                  across any stack and platform. Experienced in <span className="font-semibold text-indigo-600 group-hover:text-indigo-700 transition-colors">React, Next.js, Python, C++, C#, Java</span>, PostgreSQL, MongoDB, Firebase, SQL,
+                  AI agent creation, Flask, Flutter, Shopify, and WordPress. Skilled in both front-end and back-end development
+                  with additional expertise in <span className="font-semibold text-purple-600 group-hover:text-purple-700 transition-colors">AI agents, automation, SEO, and e-commerce workflows</span>.
                 </p>
               </CardContent>
             </Card>
@@ -831,7 +833,7 @@ export default function Home() {
           <div className="text-center">
             <div className="mb-4">
               <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-2">Muhammad Muzammil Tahir</h3>
-              <p className="text-slate-600 dark:text-slate-400">Full-Stack Developer & Computer Science Student</p>
+              <p className="text-slate-600 dark:text-slate-400">Dynamic Developer & Computer Science Graduate</p>
             </div>
             
             <div className="flex justify-center space-x-6 mb-6">
@@ -859,6 +861,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

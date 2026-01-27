@@ -311,7 +311,7 @@ export async function GET() {
         <!-- Header -->
         <div class="header">
             <h1>MUHAMMAD MUZAMMIL TAHIR</h1>
-            <div class="subtitle">Full-Stack Developer & Computer Science Student</div>
+            <div class="subtitle">Dynamic Developer & Computer Science Graduate</div>
         </div>
         
         <!-- Contact Information -->
@@ -326,7 +326,7 @@ export async function GET() {
                 <strong>🌐</strong> github.com/mzrox
             </div>
             <div class="contact-item">
-                <strong>📍</strong> City, Country
+                <strong>📍</strong> Lahore, Pakistan
             </div>
         </div>
         
@@ -334,7 +334,7 @@ export async function GET() {
         <div class="section">
             <h2 class="section-title">PROFILE</h2>
             <p class="profile-text">
-                Final-year Computer Science student with <strong>CGPA 3.94</strong>, passionate about creating innovative solutions with expertise in <strong>React, Python, AI</strong>, and modern web technologies. Strong full-stack development skills with a proven track record in UI/UX design, and experience across multiple programming languages including React, Next.js, Python, C++, C#, Java, PostgreSQL, MongoDB, Firebase, SQL, AI model development, Flask, and Flutter. Skilled in both front-end and back-end development with additional expertise in automation, SEO, and e-commerce workflows.
+                Computer Science graduate (<strong>CGPA 3.94</strong>) and Dynamic Developer at WeSolvd, passionate about creating innovative solutions across <strong>any stack and platform</strong>. Strong full-stack development skills with experience in React, Next.js, Python, C++, C#, Java, PostgreSQL, MongoDB, Firebase, SQL, AI agent creation, Flask, Flutter, Shopify, and WordPress. Skilled in both front-end and back-end development with additional expertise in <strong>AI agents, automation, SEO, and e-commerce workflows</strong>.
             </p>
         </div>
         
@@ -381,10 +381,12 @@ export async function GET() {
                     <h4>Other Technologies</h4>
                     <div class="skill-tags">
                         <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">AI Agent Creation</span>
                         <span class="skill-tag">AI/ML</span>
+                        <span class="skill-tag">Shopify</span>
+                        <span class="skill-tag">WordPress</span>
                         <span class="skill-tag">Blockchain</span>
                         <span class="skill-tag">SEO</span>
-                        <span class="skill-tag">Shopify</span>
                         <span class="skill-tag">3D Animation</span>
                     </div>
                 </div>
@@ -397,19 +399,34 @@ export async function GET() {
             
             <div class="experience-item">
                 <div class="experience-header">
-                    <div class="job-title">Osintleak - Project Lead & Python Developer</div>
+                    <div class="job-title">WeSolvd (Johar Town, Lahore) - Dynamic Developer</div>
                     <div class="job-period">2025 - Present</div>
                 </div>
                 <div class="job-description">
                     <ul>
-                        <li>Leading project development and creating bots, tools, and dashboards for easier management</li>
-                        <li>Developing automation solutions and overseeing technical implementations</li>
-                        <li>Managing cross-functional teams and project deliverables</li>
-                        <li>Implementing advanced Python solutions for data processing and automation</li>
+                        <li>Building anything and everything across any stack and platform</li>
+                        <li>Developing AI agents, Shopify stores, WordPress sites, and full-stack web applications</li>
+                        <li>Delivering versatile solutions for diverse client needs across multiple technologies</li>
+                        <li>Embracing a multi-stack philosophy for maximum adaptability</li>
                     </ul>
                 </div>
             </div>
-            
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="job-title">Osintleak - Project Lead & Python Developer</div>
+                    <div class="job-period">2025</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Led project development and created bots, tools, and dashboards for easier management</li>
+                        <li>Developed automation solutions and oversaw technical implementations</li>
+                        <li>Managed cross-functional teams and project deliverables</li>
+                        <li>Implemented advanced Python solutions for data processing and automation</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="experience-item">
                 <div class="experience-header">
                     <div class="job-title">Freelance - Google Apps Script Developer</div>
@@ -424,21 +441,7 @@ export async function GET() {
                     </ul>
                 </div>
             </div>
-            
-            <div class="experience-item">
-                <div class="experience-header">
-                    <div class="job-title">University Teaching Assistant - Coding & Development</div>
-                    <div class="job-period">2022 - 2025</div>
-                </div>
-                <div class="job-description">
-                    <ul>
-                        <li>Assisted in teaching Python, Java, and C++ to junior students</li>
-                        <li>Supported debugging, project development, and coding best practices</li>
-                        <li>Mentored students in software development methodologies</li>
-                    </ul>
-                </div>
-            </div>
-            
+
             <div class="experience-item">
                 <div class="experience-header">
                     <div class="job-title">Freelance Graphic Designer</div>
@@ -462,7 +465,7 @@ export async function GET() {
                     <div>
                         <div class="degree">Bachelor of Science in Computer Science</div>
                         <div class="university">Riphah International University</div>
-                        <div style="color: #64748b; font-size: 13px;">2022 - 2026</div>
+                        <div style="color: #64748b; font-size: 13px;">2022 - 2025</div>
                     </div>
                     <div class="gpa">CGPA: 3.94 / 4.00</div>
                 </div>
@@ -508,11 +511,11 @@ export async function GET() {
         <div class="achievements">
             <h4>🏆 KEY ACHIEVEMENTS & HIGHLIGHTS</h4>
             <ul>
-                <li>Maintained CGPA 3.94 throughout Computer Science program</li>
+                <li>Graduated with CGPA 3.94 in Computer Science</li>
                 <li>7+ years of programming and development experience</li>
-                <li>Led successful projects at Osintleak with team management</li>
+                <li>Dynamic Developer at WeSolvd — building across any stack and platform</li>
                 <li>Delivered 50+ automation solutions for clients</li>
-                <li>Expertise in both technical development and creative design</li>
+                <li>Deep expertise in AI agent creation, Shopify, and WordPress</li>
                 <li>Strong background in AI model development and blockchain</li>
                 <li>Proven track record in UI/UX design and 3D animation</li>
                 <li>Active contributor to open-source projects on GitHub</li>
