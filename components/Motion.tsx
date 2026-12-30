@@ -5,6 +5,7 @@ import { useEffect } from "react";
 export default function Motion() {
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!location.hash) window.scrollTo(0, 0);
     let off = () => {};
     (async () => {
       const [{ gsap }, { ScrollTrigger }, Lenis] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis").then((m) => m.default)]);
@@ -38,21 +39,17 @@ export default function Motion() {
           const dist = () => track.scrollWidth - window.innerWidth + 80;
           const cards = Array.from(track.children) as HTMLElement[];
           const count = document.querySelector<HTMLElement>(".show-count b");
-          // the whole track leans into the direction of travel (one layer, not twelve)
-          const skew = gsap.quickTo(track, "skewX", { duration: 0.45, ease: "power3" });
           const setX = gsap.quickSetter(track, "x", "px");
-          let settle: ReturnType<typeof setTimeout> | undefined, shown = -1;
+          let shown = -1;
           const st = ScrollTrigger.create({
-            trigger: wrap, pin: true, anticipatePin: 1, start: "top top", end: () => `+=${dist()}`, invalidateOnRefresh: true,
+            trigger: wrap, pin: true, anticipatePin: 1, start: "top top", end: () => `+=${Math.round(dist() * 0.8)}`, invalidateOnRefresh: true,
             onUpdate: (s) => {
               const x = -dist() * s.progress; setX(x);
               const n = Math.min(cards.length, 1 + Math.floor(s.progress * cards.length));
               if (count && n !== shown) { shown = n; count.textContent = String(n).padStart(2, "0"); }
-              skew(gsap.utils.clamp(-5, 5, s.getVelocity() / -320));
-              clearTimeout(settle); settle = setTimeout(() => skew(0), 80);
             },
           });
-          return () => { st.kill(); clearTimeout(settle); gsap.set(track, { x: 0, skewX: 0 }); };
+          return () => { st.kill(); gsap.set(track, { x: 0 }); };
         });
         // parallax on hero copy
         if (document.querySelector(".hero")) {

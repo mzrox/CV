@@ -7,7 +7,8 @@ import Motion from "@/components/Motion";
 import Gallery from "@/components/Gallery";
 import Scramble from "@/components/Scramble";
 import { ArrowLeft, GitHub } from "@/components/icons";
-import { groups, projects } from "@/lib/data";
+import ScrollTop from "@/components/ScrollTop";
+import { groups, profile, projects } from "@/lib/data";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   ];
   return (
     <main className="pp">
+      <ScrollTop />
       <Motion />
       <Reveal />
       <div className="progress" aria-hidden><i /></div>
@@ -86,7 +88,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {p.preview.kind === "art" && (
               <div className="card pp-art"><p>The image is an illustration of what this project does{p.note ? ", because the code and data belong to a client" : ""}. Happy to walk through it on a call.</p></div>
             )}
-            <a className="card pp-ask spot" href="/#contact"><span>Want to know more about this one?</span><b>Get in touch →</b></a>
+            <a className="card pp-ask spot" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(`About ${p.title}`)}`} target="_blank" rel="noopener"><span>Want to know more about this one?</span><b>Get in touch →</b></a>
           </aside>
         </div>
       </section>
