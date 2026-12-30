@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./fx.css";
+import "./pp.css";
 import { profile } from "@/lib/data";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });

@@ -1,6 +1,8 @@
+import { SHOTS } from "./shots";
+
 // All site content lives here. Previews: "shot" = a real screenshot, "art" = an illustration of what the project does.
 
-export type Preview = { src: string; kind: "shot" | "art" };
+export type Preview = { src: string; kind: "shot" | "art"; caption?: string };
 export type Project = {
   slug: string;
   title: string;
@@ -17,7 +19,7 @@ export type Project = {
 };
 
 const art = (slug: string): Preview => ({ src: `/previews/${slug}.svg`, kind: "art" });
-const shot = (name: string): Preview => ({ src: `/shots/${name}.webp`, kind: "shot" });
+const shot = (name: string, caption?: string): Preview => ({ src: `/shots/${name}.webp`, kind: "shot", caption });
 const gh = (r: string) => `https://github.com/mzrox/${r}`;
 
 export const profile = {
@@ -309,6 +311,12 @@ export const projects: Project[] = [
   // ── creative ────────────────────────────────────────────────────────────
   { slug: "design-work", group: "creative", title: "Design & Video", tagline: "Logos, branding, photo and video editing, 2D/3D animation.", summary: "Freelance since 2017 for business and personal clients.", points: ["Logos and branding", "Photo and video editing", "2D/3D animation"], stack: ["Design", "Video", "Animation"], preview: art("design-work") },
 ];
+
+// real screenshot sets (tools/shots.py) replace the single preview where they exist
+for (const p of projects) {
+  const s = SHOTS[p.slug];
+  if (s?.length) { const [first, ...rest] = s.map((x) => ({ src: x.src, kind: "shot" as const, caption: x.caption })); p.preview = first; p.gallery = rest; }
+}
 
 export const artKinds: Record<string, string> = {
   "rag-chatbot-saas": "chat", "voice-agent-platform": "voice", "voice-ai-saas": "calls", "seo-geo-automation": "seo",

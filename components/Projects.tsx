@@ -8,7 +8,7 @@ import { Arrow } from "./icons";
 export function Card({ p }: { p: Project }) {
   return (
     <Link href={`/projects/${p.slug}`} className="card pcard spot rv">
-      <Preview p={p.preview} alt={`${p.title} preview`} />
+      <Preview p={p.preview} alt={`${p.title} preview`} small />
       <div className="pbody">
         <h3>{p.title}</h3>
         <p>{p.tagline}</p>

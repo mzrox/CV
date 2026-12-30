@@ -11,6 +11,7 @@ export default function Motion() {
       gsap.registerPlugin(ScrollTrigger);
       const lenis = still ? null : new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
       if (lenis) {
+        (window as unknown as { __lenis?: unknown }).__lenis = lenis;
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add((t) => lenis.raf(t * 1000));
         gsap.ticker.lagSmoothing(0);
@@ -38,24 +39,34 @@ export default function Motion() {
           const cards = Array.from(track.children) as HTMLElement[];
           const imgs = cards.map((c) => c.querySelector<HTMLElement>(".pv img"));
           const count = document.querySelector<HTMLElement>(".show-count b");
-          // cards lean into the direction of travel, screenshots drift inside their frames
-          const skew = gsap.quickTo(cards, "skewX", { duration: 0.5, ease: "power3" });
-          let settle: ReturnType<typeof setTimeout> | undefined;
-          const drift = () => { if (!tw?.scrollTrigger?.isActive) return; const mid = innerWidth / 2; cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const o = (r.left + r.width / 2 - mid) / innerWidth; const im = imgs[i]; if (im) im.style.translate = `${(-o * 9).toFixed(2)}% 0`; }); };
-          // eslint-disable-next-line prefer-const
-          let tw: gsap.core.Tween | undefined;
-          tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: wrap, pin: true, start: "top top", end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true,
+          // positions are measured once per refresh, never per frame (no layout reads while scrolling)
+          let centres: number[] = [];
+          const measure = () => { centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); };
+          // the whole track leans into the direction of travel (one layer, not twelve)
+          const skew = gsap.quickTo(track, "skewX", { duration: 0.45, ease: "power3" });
+          const setX = gsap.quickSetter(track, "x", "px");
+          let settle: ReturnType<typeof setTimeout> | undefined, shown = -1;
+          const st = ScrollTrigger.create({
+            trigger: wrap, pin: true, anticipatePin: 1, start: "top top", end: () => `+=${dist()}`, invalidateOnRefresh: true,
+            onRefresh: measure,
             onUpdate: (s) => {
-              if (count) count.textContent = String(Math.min(cards.length, 1 + Math.floor(s.progress * cards.length))).padStart(2, "0");
-              skew(gsap.utils.clamp(-7, 7, s.getVelocity() / -260));
-              clearTimeout(settle); settle = setTimeout(() => skew(0), 90);
-            } } });
-          gsap.ticker.add(drift);
-          return () => { tw?.kill(); gsap.ticker.remove(drift); clearTimeout(settle); gsap.set(cards, { skewX: 0 }); imgs.forEach((im) => im && (im.style.translate = "")); };
+              const x = -dist() * s.progress; setX(x);
+              const n = Math.min(cards.length, 1 + Math.floor(s.progress * cards.length));
+              if (count && n !== shown) { shown = n; count.textContent = String(n).padStart(2, "0"); }
+              const mid = innerWidth / 2, w = innerWidth;
+              centres.forEach((c, i) => { const o = (c + x - mid) / w; const im = imgs[i]; if (im && o > -1.2 && o < 1.2) im.style.translate = `${(-o * 4).toFixed(2)}% 0`; });
+              skew(gsap.utils.clamp(-5, 5, s.getVelocity() / -320));
+              clearTimeout(settle); settle = setTimeout(() => skew(0), 80);
+            },
+          });
+          measure();
+          return () => { st.kill(); clearTimeout(settle); gsap.set(track, { x: 0, skewX: 0 }); imgs.forEach((im) => im && (im.style.translate = "")); };
         });
         // parallax on hero copy
-        gsap.to(".hero-copy", { yPercent: -18, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-        gsap.to(".holo", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        if (document.querySelector(".hero")) {
+          gsap.to(".hero-copy", { yPercent: -18, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+          gsap.to(".holo", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        }
       }
 
       // created after the pinned showcase so their positions include its scroll length

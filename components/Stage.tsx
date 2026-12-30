@@ -275,8 +275,18 @@ export default function Stage() {
       };
       let lastY = window.scrollY, vel = 0, shown = -1, raf = 0, rx = 99, ry = 99;
       const t0 = performance.now();
+      // adaptive quality: if frames run slow for a while, render fewer, smaller-buffer particles
+      let ema = 16, slow = 0, last = performance.now(), level = 0;
+      const degrade = () => {
+        level++;
+        renderer.setPixelRatio(level === 1 ? 0.9 : 0.7); layout();
+        geo.setDrawRange(0, Math.floor(N * (level === 1 ? 0.75 : 0.55)));
+        U.uSize.value = 24 * renderer.getPixelRatio() * (level === 1 ? 1.1 : 1.25);
+      };
       const frame = () => {
         const now = performance.now(), t = (now - t0) / 1000;
+        const dt = now - last; last = now;
+        if (dt < 250) { ema += (dt - ema) * 0.05; if (ema > 22 && level < 2) { if (++slow > 45) { slow = 0; ema = 16; degrade(); } } else slow = 0; }
         const m = morph();
         U.uT.value = t; U.uM.value = m;
         if (!still) U.uBirth.value = Math.min(1, Math.max(0, (t - 0.25) / 2.6));
