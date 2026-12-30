@@ -181,9 +181,11 @@ void main(){
 }`;
 
 const FRAG = /* glsl */ `
+uniform float uFadeW;
 varying vec3 vC; varying float vA;
 void main(){ vec2 c = gl_PointCoord - .5; float d = length(c); if (d > .5) discard;
-  gl_FragColor = vec4(vC, (1.0 - d*2.0) * vA); }`;
+  float fade = uFadeW > 0.0 ? mix(.45, 1.0, smoothstep(0.0, uFadeW, gl_FragCoord.x)) : 1.0;
+  gl_FragColor = vec4(vC, (1.0 - d*2.0) * vA * fade); }`;
 
 export default function Stage() {
   const host = useRef<HTMLDivElement>(null);
@@ -215,7 +217,7 @@ export default function Stage() {
       const U = {
         uT: { value: 0 }, uM: { value: 0 }, uBirth: { value: still ? 1 : 0 }, uVel: { value: 0 }, uDim: { value: 1 },
         uSize: { value: 24 * renderer.getPixelRatio() }, uOff: { value: off },
-        uMouse: { value: new THREE.Vector2(99, 99) }, uClick: { value: new THREE.Vector3(99, 99, 9) },
+        uMouse: { value: new THREE.Vector2(99, 99) }, uFadeW: { value: 0 }, uClick: { value: new THREE.Vector3(99, 99, 9) },
       };
       const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const pts = new THREE.Points(geo, mat);
@@ -236,10 +238,13 @@ export default function Stage() {
 
       const tagEl = document.querySelector<HTMLElement>(".formtag b");
       const anchors = ANCHORS.map((s) => document.querySelector<HTMLElement>(s));
+      const pinSec = document.querySelector<HTMLElement>("#systems");
+      let frozen = false;
       let vw = 1, vh = 1, halfH = 1, halfW = 1;
       const layout = () => {
         vw = el.clientWidth; vh = el.clientHeight;
         renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.updateProjectionMatrix();
+        U.uFadeW.value = vw > 1020 ? vw * 0.48 * renderer.getPixelRatio() : 0;
         halfH = Math.tan((22.5 * Math.PI) / 180) * 6.2; halfW = halfH * camera.aspect;
         // where each form sits; on narrow screens everything centres and shrinks
         const side = Math.min(1, Math.max(0, (camera.aspect - 0.9) / 0.8));
@@ -284,6 +289,13 @@ export default function Stage() {
         U.uSize.value = 24 * renderer.getPixelRatio() * (level === 1 ? 1.1 : 1.25);
       };
       const frame = () => {
+        // while the showcase is pinned, keep the last frame on screen and skip all GPU work
+        if (pinSec && window.innerWidth > 1020) {
+          const r = pinSec.getBoundingClientRect();
+          const pinned = r.top <= 1 && r.bottom >= window.innerHeight - 1;
+          if (pinned && frozen) { last = performance.now(); return; }
+          frozen = pinned;
+        }
         const now = performance.now(), t = (now - t0) / 1000;
         const dt = now - last; last = now;
         if (dt < 250) { ema += (dt - ema) * 0.05; if (ema > 22 && level < 2) { if (++slow > 45) { slow = 0; ema = 16; degrade(); } } else slow = 0; }

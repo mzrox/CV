@@ -9,7 +9,7 @@ export default function Motion() {
     (async () => {
       const [{ gsap }, { ScrollTrigger }, Lenis] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis").then((m) => m.default)]);
       gsap.registerPlugin(ScrollTrigger);
-      const lenis = still ? null : new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
+      const lenis = still ? null : new Lenis({ duration: 0.95, smoothWheel: true, anchors: { offset: -80 } });
       if (lenis) {
         (window as unknown as { __lenis?: unknown }).__lenis = lenis;
         lenis.on("scroll", ScrollTrigger.update);
@@ -37,30 +37,22 @@ export default function Motion() {
           if (!wrap || !track) return;
           const dist = () => track.scrollWidth - window.innerWidth + 80;
           const cards = Array.from(track.children) as HTMLElement[];
-          const imgs = cards.map((c) => c.querySelector<HTMLElement>(".pv img"));
           const count = document.querySelector<HTMLElement>(".show-count b");
-          // positions are measured once per refresh, never per frame (no layout reads while scrolling)
-          let centres: number[] = [];
-          const measure = () => { centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); };
           // the whole track leans into the direction of travel (one layer, not twelve)
           const skew = gsap.quickTo(track, "skewX", { duration: 0.45, ease: "power3" });
           const setX = gsap.quickSetter(track, "x", "px");
           let settle: ReturnType<typeof setTimeout> | undefined, shown = -1;
           const st = ScrollTrigger.create({
             trigger: wrap, pin: true, anticipatePin: 1, start: "top top", end: () => `+=${dist()}`, invalidateOnRefresh: true,
-            onRefresh: measure,
             onUpdate: (s) => {
               const x = -dist() * s.progress; setX(x);
               const n = Math.min(cards.length, 1 + Math.floor(s.progress * cards.length));
               if (count && n !== shown) { shown = n; count.textContent = String(n).padStart(2, "0"); }
-              const mid = innerWidth / 2, w = innerWidth;
-              centres.forEach((c, i) => { const o = (c + x - mid) / w; const im = imgs[i]; if (im && o > -1.2 && o < 1.2) im.style.translate = `${(-o * 4).toFixed(2)}% 0`; });
               skew(gsap.utils.clamp(-5, 5, s.getVelocity() / -320));
               clearTimeout(settle); settle = setTimeout(() => skew(0), 80);
             },
           });
-          measure();
-          return () => { st.kill(); clearTimeout(settle); gsap.set(track, { x: 0, skewX: 0 }); imgs.forEach((im) => im && (im.style.translate = "")); };
+          return () => { st.kill(); clearTimeout(settle); gsap.set(track, { x: 0, skewX: 0 }); };
         });
         // parallax on hero copy
         if (document.querySelector(".hero")) {

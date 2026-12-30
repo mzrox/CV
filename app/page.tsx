@@ -100,7 +100,7 @@ export default function Home() {
             {ai.map((p, i) => (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="card scard spot">
                 <div className="sidx mono">{String(i + 1).padStart(2, "0")}</div>
-                <Preview p={p.preview} alt={`${p.title} preview`} eager={i < 2} />
+                <Preview p={p.preview} alt={`${p.title} preview`} eager={i < 2} mid />
                 <div className="sbody">
                   <h3>{p.title}{p.flagship && <span className="flag">flagship</span>}</h3>
                   <p>{p.tagline}</p>

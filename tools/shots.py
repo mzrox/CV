@@ -1,15 +1,15 @@
 """Turn screenshot sets into site images.
 
 Input:  ~/.cache/cv-shots/out2/<slug>/{1..n}.png + captions.json  (real screenshots of each project, dummy data)
-Output: public/shots/<slug>-<n>.webp (full size), public/shots/thumbs/<slug>-<n>.webp (640 px) and lib/shots.ts
+Output: public/shots/<slug>-<n>.webp (full size), public/shots/thumbs/<slug>-<n>.webp (640 px), public/shots/mid/<slug>-<n>.webp (1040 px, showcase cards) and lib/shots.ts
 """
 import json, os, glob, sys
 from PIL import Image
 
 SRC = os.path.expanduser("~/.cache/cv-shots/out2")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT, TH = f"{ROOT}/public/shots", f"{ROOT}/public/shots/thumbs"
-os.makedirs(TH, exist_ok=True)
+OUT, TH, MID = f"{ROOT}/public/shots", f"{ROOT}/public/shots/thumbs", f"{ROOT}/public/shots/mid"
+os.makedirs(TH, exist_ok=True); os.makedirs(MID, exist_ok=True)
 sets = {}
 for d in sorted(glob.glob(f"{SRC}/*/")):
     slug = os.path.basename(d.rstrip("/"))
@@ -23,6 +23,7 @@ for d in sorted(glob.glob(f"{SRC}/*/")):
         if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
         name = f"{slug}-{i}.webp"
         im.save(f"{OUT}/{name}", "WEBP", quality=84, method=6)
+        im.resize((1040, round(im.height * 1040 / im.width)), Image.LANCZOS).save(f"{MID}/{name}", "WEBP", quality=80, method=6)
         im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(f"{TH}/{name}", "WEBP", quality=78, method=6)
         out.append({"src": f"/shots/{name}", "caption": caps[i - 1] if i - 1 < len(caps) else ""})
     sets[slug] = out
