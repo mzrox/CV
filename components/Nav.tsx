@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/data";
 
-const LINKS = [["about", "About"], ["projects", "Projects"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
+const LINKS = [["about", "About"], ["systems", "Work"], ["projects", "Projects"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
 
 export default function Nav({ home = true }: { home?: boolean }) {
   const [on, setOn] = useState("");
