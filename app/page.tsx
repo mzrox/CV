@@ -2,7 +2,6 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Typing from "@/components/Typing";
 import Reveal from "@/components/Reveal";
-import Projects from "@/components/Projects";
 import Stage from "@/components/Stage";
 import Scramble from "@/components/Scramble";
 import Motion from "@/components/Motion";
@@ -10,7 +9,8 @@ import Clock from "@/components/Clock";
 import Intro from "@/components/Intro";
 import Preview from "@/components/Preview";
 import { Arrow, Doc, Download, GitHub, Mail } from "@/components/icons";
-import { certificates, experience, profile, projects, skills } from "@/lib/data";
+import { Card } from "@/components/Projects";
+import { certificates, experience, featuredAI, featuredMore, profile, projects, skills } from "@/lib/data";
 
 const Star = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>;
 // words wrapped in * light up in the accent colour
@@ -18,7 +18,9 @@ const STATEMENT = "I'm an AI developer from Lahore. I build *chatbots,* *voice* 
 const MARQUEE = ["RAG", "Voice AI", "Agents", "MCP", "Ollama", "FastAPI", "Next.js", "n8n", "Deepgram", "ElevenLabs", "GPT-4o", "Gemini", "LangGraph", "PySide6", "Docker", "Shopify"];
 
 export default function Home() {
-  const ai = projects.filter((p) => p.group === "ai");
+  const pick = (slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
+  const ai = pick(featuredAI);
+  const more = pick(featuredMore);
   const open = projects.filter((p) => p.repo).length;
   return (
     <main id="top">
@@ -93,7 +95,7 @@ export default function Home() {
         <div className="show-pin">
           <div className="wrap show-head">
             <h2 className="big"><Scramble text="AI systems" /></h2>
-            <p>Production AI I designed and built. Scroll to move through them.</p>
+            <p>Four production AI systems I designed and built. Scroll to move through them.</p>
             <div className="show-count mono"><b>01</b> / {String(ai.length).padStart(2, "0")}</div>
           </div>
           <div className="show-track">
@@ -108,15 +110,25 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+            <Link href="/projects" className="card scard sall spot">
+              <span className="mono">{projects.length - ai.length - more.length} more</span>
+              <b>See every project</b>
+              <em>AI systems, open source, full-stack apps, client automation and design.</em>
+              <span className="sall-go">All {projects.length} projects <Arrow /></span>
+            </Link>
           </div>
         </div>
       </section>
 
       <section id="projects" data-hud="Projects">
         <div className="wrap">
-          <div className="head rv"><div><h2 className="big"><Scramble text="Everything else" /></h2><p>Open source, full-stack systems, client automation and design. Open any project for the details.</p></div>
+          <div className="head rv"><div><h2 className="big"><Scramble text="More work" /></h2><p>A few favourites outside AI. The rest, with filters, is on the projects page.</p></div>
             <a className="btn" href={profile.github} target="_blank" rel="noopener"><GitHub /> GitHub</a></div>
-          <Projects />
+          <div className="grid">{more.map((p) => <Card key={p.slug} p={p} />)}</div>
+          <Link href="/projects" className="card viewall spot rv">
+            <div><b>View all {projects.length} projects</b><span>Open source, full-stack systems, plugins, client automation and design</span></div>
+            <span className="go"><Arrow /></span>
+          </Link>
         </div>
       </section>
 

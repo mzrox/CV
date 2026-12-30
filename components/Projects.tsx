@@ -19,11 +19,11 @@ export function Card({ p }: { p: Project }) {
   );
 }
 
-export default function Projects() {
-  const rest = groups.filter((g) => g.key !== "ai");
+export default function Projects({ all = false }: { all?: boolean }) {
+  const rest = groups.filter((g) => all || g.key !== "ai");
   const [g, setG] = useState<"all" | Project["group"]>("all");
   const shown = rest.filter((x) => g === "all" || x.key === g);
-  const count = projects.filter((p) => p.group !== "ai").length;
+  const count = projects.filter((p) => all || p.group !== "ai").length;
   return (
     <>
       <div className="filters rv" role="tablist" aria-label="Filter projects">

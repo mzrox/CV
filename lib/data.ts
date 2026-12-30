@@ -374,6 +374,12 @@ export const skills: [string, string[]][] = [
   ["Design", ["UI/UX", "Logo design", "Video editing", "Photo editing", "2D/3D animation"]],
 ];
 
+// Home page shows only these; the full list lives at /projects.
+// AI: the production chatbot SaaS, the in-house real-time voice pipeline, my own open-source agent app, and GEO automation.
+export const featuredAI = ["rag-chatbot-saas", "voice-agent-platform", "cobra-command", "seo-geo-automation"];
+// More work: the gold-medal FYP (open source), a real multi-store business system, and a polished open-source tool.
+export const featuredMore = ["fyp-management-portal", "inventory-planner", "covertor"];
+
 export const groups: { key: Project["group"]; title: string; sub: string }[] = [
   { key: "ai", title: "AI systems", sub: "Production AI I designed and built, most of it used by real businesses" },
   { key: "open", title: "Open source", sub: "Public code on GitHub" },

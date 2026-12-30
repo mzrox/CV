@@ -125,3 +125,27 @@
   .fade, .lb[open] { animation: none; }
   .lb-img img, .gal-open .pv img { transition: none; }
 }
+
+/* all-projects page */
+.allp { padding: 24px 0 72px; }
+.allp .grp { margin-top: 44px; }
+
+/* home: last card of the AI showcase and the "view all" bar */
+.sall { display: flex !important; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 40px; min-height: 100%;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 91, 58, 0.22), transparent 60%), var(--surface); }
+.sall .mono { font-size: 13px; color: var(--acc-2); }
+.sall b { font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.045em; line-height: 1; }
+.sall em { font-style: normal; color: var(--ink-2); max-width: 34ch; }
+.sall-go { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; height: 48px; padding: 0 22px; border-radius: 999px;
+  background: var(--acc); color: #fff; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(255, 91, 58, 0.7); transition: translate 0.4s var(--ease); }
+.sall:hover .sall-go { translate: 4px 0; }
+.scard.sall { width: min(44vw, 520px); }
+.viewall { margin-top: var(--gap); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 32px; transition: border-color 0.3s, translate 0.4s var(--ease); }
+.viewall:hover { border-color: var(--line-2); translate: 0 -3px; }
+.viewall b { display: block; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.03em; }
+.viewall span:not(.go) { color: var(--ink-2); }
+.viewall .go { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #fff; transition: translate 0.4s var(--ease); }
+.viewall:hover .go { translate: 4px 0; }
+.viewall .go svg { width: 20px; height: 20px; }
+@media (max-width: 1020px) { .scard.sall { width: min(84vw, 560px); } }
+.sall-go svg { width: 18px; height: 18px; }

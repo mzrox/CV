@@ -37,7 +37,7 @@ export default function Motion() {
           const wrap = document.querySelector<HTMLElement>(".show-pin"), track = document.querySelector<HTMLElement>(".show-track");
           if (!wrap || !track) return;
           const dist = () => track.scrollWidth - window.innerWidth + 80;
-          const cards = Array.from(track.children) as HTMLElement[];
+          const cards = (Array.from(track.children) as HTMLElement[]).filter((c) => !c.classList.contains("sall"));
           const count = document.querySelector<HTMLElement>(".show-count b");
           const setX = gsap.quickSetter(track, "x", "px");
           let shown = -1;

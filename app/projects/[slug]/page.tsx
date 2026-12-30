@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <header className="pp-head">
         <div className="wrap">
           <div className="pp-crumbs">
-            <Link className="back" href="/#projects"><ArrowLeft /> All projects</Link>
+            <Link className="back" href="/projects"><ArrowLeft /> All projects</Link>
             <span className="mono">{pad(i + 1)} / {pad(projects.length)}</span>
           </div>
           <h1><Scramble text={p.title} /></h1>
