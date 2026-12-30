@@ -39,7 +39,7 @@ export default function Home() {
           <div className="hero-side">
             <div className="card photo rv">
               <img src="/photo.webp" alt={`${profile.name} at graduation, wearing the gold medal`} width={460} height={460} />
-              <div className="badge"><span className="medal"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>Gold Medalist</b><span>Riphah International University</span></div></div>
+              <div className="badge"><span className="medal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>Gold Medalist</b><span>Riphah International University</span></div></div>
             </div>
             <div className="card wave-card rv" aria-hidden>
               <div className="wave">{bars.map((b, i) => <i key={i} style={{ animationDelay: b.d, animationDuration: b.s, maxHeight: b.h }} />)}</div>
@@ -87,7 +87,7 @@ export default function Home() {
             <div className="card rv">
               <h4>BS Computer Science</h4>
               <div className="sub">Riphah International University, Lahore · 2022 – 2025</div>
-              <div className="big-medal"><span className="medal"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>Gold Medalist</b><span>CGPA 3.94 / 4.00</span></div></div>
+              <div className="big-medal"><span className="medal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>Gold Medalist</b><span>CGPA 3.94 / 4.00</span></div></div>
               <ul className="list">
                 <li>Final year project: FYP Management Portal with AI modules for meetings, market scoring and project suggestions</li>
                 <li>Research collaboration framing my production AI projects as research work</li>
