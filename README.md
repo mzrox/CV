@@ -9,18 +9,22 @@ experience, education, certificates and skills, plus downloadable CV and AI port
 
 ## What's on it
 
-- **Hero:** name, role, a typing line of what I build, a graduation photo with the gold medal, and a live voice-AI waveform.
+- **Boot intro** on the first visit, a **3D particle field** (Three.js) behind the hero, decoding headings, smooth scrolling (Lenis)
+  and scroll-driven motion (GSAP): a pinned horizontal showcase of the AI systems, a statement that lights up word by word,
+  and a timeline that draws itself. A holographic photo card with a live Lahore clock. Reduced-motion users get a still version.
 - **About:** a short terminal-style summary.
 - **Projects:** 46 projects in five groups (AI systems, open source, more engineering, client automation, creative)
   with a filter. Every project has a preview and a detail page at `/projects/<slug>`, with what it is, what I built,
-  the stack and a link to the code when it's public. Previews are real screenshots where the project runs publicly,
-  and illustrations of what the project does where the code or data are private.
+  the stack and a link to the code when it's public. Previews are real screenshots of the running apps (35 projects).
+  Where an app needs a private back end, it was run locally against a demo API with made-up data (fictional businesses,
+  example.com addresses), so no client data appears. Projects with no interface (automations, plugins, scripts) use
+  illustrations of what they do.
 - **Experience, education and certificates:** a timeline, the BSCS gold medal and 15 Coursera certificates.
 - **Skills** grouped by purpose, and a **contact** section.
 
 ## Stack
 
-Next.js (App Router, static generation) · React · TypeScript · hand-written CSS (no UI framework) · Inter and
+Next.js (App Router, static generation) · React · TypeScript · hand-written CSS · Three.js · GSAP · Lenis · Inter and
 JetBrains Mono via `next/font`. Deployed on Vercel; every push to `main` redeploys.
 
 ## Update the content
@@ -47,7 +51,7 @@ npm run build      # static production build
 app/page.tsx                    home page (hero, about, projects, experience, skills, contact)
 app/projects/[slug]/page.tsx    project detail pages, statically generated
 app/globals.css                 the whole visual system
-components/                     nav, typing line, scroll reveal, previews, project grid
+components/                     nav, 3D hero field, motion, boot intro, scramble text, typing line, previews, project grid
 lib/data.ts                     all content
 public/shots, public/previews   real screenshots and illustrations
 public/files                    CV and AI portfolio PDFs
