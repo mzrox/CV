@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import Typing from "@/components/Typing";
 import Reveal from "@/components/Reveal";
 import Projects from "@/components/Projects";
-import HeroField from "@/components/HeroField";
+import Stage from "@/components/Stage";
 import Scramble from "@/components/Scramble";
 import Motion from "@/components/Motion";
 import Clock from "@/components/Clock";
@@ -13,7 +13,8 @@ import { Arrow, Doc, Download, GitHub, Mail } from "@/components/icons";
 import { certificates, experience, profile, projects, skills } from "@/lib/data";
 
 const Star = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>;
-const STATEMENT = "I build AI that businesses run every day: assistants that answer, agents that act, voices that pick up the phone, and automation that never sleeps.";
+// words wrapped in * light up in the accent colour
+const STATEMENT = "I'm an AI developer from Lahore. I build *chatbots,* *voice* *agents* and *automations* for small businesses in the US, and I build them to *keep* *working* long after I've handed them over.";
 const MARQUEE = ["RAG", "Voice AI", "Agents", "MCP", "Ollama", "FastAPI", "Next.js", "n8n", "Deepgram", "ElevenLabs", "GPT-4o", "Gemini", "LangGraph", "PySide6", "Docker", "Shopify"];
 
 export default function Home() {
@@ -22,15 +23,16 @@ export default function Home() {
   return (
     <main id="top">
       <Intro />
+      <Stage />
       <Motion />
       <Reveal />
       <div className="progress" aria-hidden><i /></div>
       <div className="cursor" aria-hidden />
       <aside className="hud" aria-hidden><span className="pct">000</span><span className="sep" /><span className="name">Intro</span></aside>
+      <div className="formtag mono" aria-hidden><i />form <b>sphere</b></div>
       <Nav />
 
       <section className="hero" data-hud="Intro">
-        <HeroField />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <span className="status"><span className="pulse" />AI Developer at WESOLVD<span className="loc"> · {profile.location}</span></span>
@@ -68,7 +70,7 @@ export default function Home() {
 
       <section id="about" data-hud="About">
         <div className="wrap">
-          <p className="statement">{STATEMENT.split(" ").map((w, i) => <span key={i} className="w">{w} </span>)}</p>
+          <p className="statement">{STATEMENT.split(" ").map((w, i) => <span key={i} className={w.startsWith("*") ? "w k" : "w"}>{w.replaceAll("*", "")} </span>)}</p>
           <div className="about-grid">
             <div className="card term rv">
               <div className="bar"><i /><i /><i /><span>about.md</span></div>

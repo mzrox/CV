@@ -35,9 +35,23 @@ export default function Motion() {
           const wrap = document.querySelector<HTMLElement>(".show-pin"), track = document.querySelector<HTMLElement>(".show-track");
           if (!wrap || !track) return;
           const dist = () => track.scrollWidth - window.innerWidth + 80;
-          const tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: wrap, pin: true, start: "top top", end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true,
-            onUpdate: (s) => { const c = document.querySelector<HTMLElement>(".show-count b"); if (c) c.textContent = String(Math.min(track.children.length, 1 + Math.floor(s.progress * track.children.length))).padStart(2, "0"); } } });
-          return () => tw.kill();
+          const cards = Array.from(track.children) as HTMLElement[];
+          const imgs = cards.map((c) => c.querySelector<HTMLElement>(".pv img"));
+          const count = document.querySelector<HTMLElement>(".show-count b");
+          // cards lean into the direction of travel, screenshots drift inside their frames
+          const skew = gsap.quickTo(cards, "skewX", { duration: 0.5, ease: "power3" });
+          let settle: ReturnType<typeof setTimeout> | undefined;
+          const drift = () => { if (!tw?.scrollTrigger?.isActive) return; const mid = innerWidth / 2; cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const o = (r.left + r.width / 2 - mid) / innerWidth; const im = imgs[i]; if (im) im.style.translate = `${(-o * 9).toFixed(2)}% 0`; }); };
+          // eslint-disable-next-line prefer-const
+          let tw: gsap.core.Tween | undefined;
+          tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: wrap, pin: true, start: "top top", end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true,
+            onUpdate: (s) => {
+              if (count) count.textContent = String(Math.min(cards.length, 1 + Math.floor(s.progress * cards.length))).padStart(2, "0");
+              skew(gsap.utils.clamp(-7, 7, s.getVelocity() / -260));
+              clearTimeout(settle); settle = setTimeout(() => skew(0), 90);
+            } } });
+          gsap.ticker.add(drift);
+          return () => { tw?.kill(); gsap.ticker.remove(drift); clearTimeout(settle); gsap.set(cards, { skewX: 0 }); imgs.forEach((im) => im && (im.style.translate = "")); };
         });
         // parallax on hero copy
         gsap.to(".hero-copy", { yPercent: -18, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
@@ -51,11 +65,16 @@ export default function Motion() {
       const fine = window.matchMedia("(pointer: fine)").matches;
       const dot = document.querySelector<HTMLElement>(".cursor");
       let cx = innerWidth / 2, cy = innerHeight / 2, x = cx, y = cy, raf = 0;
+      let mag: HTMLElement | null = null;
       const move = (e: PointerEvent) => {
         cx = e.clientX; cy = e.clientY;
         const s = (e.target as HTMLElement)?.closest?.(".spot") as HTMLElement | null;
         if (s) { const r = s.getBoundingClientRect(); s.style.setProperty("--mx", `${e.clientX - r.left}px`); s.style.setProperty("--my", `${e.clientY - r.top}px`); }
         if (dot) dot.classList.toggle("hot", !!(e.target as HTMLElement)?.closest?.("a,button,.pcard"));
+        // buttons lean toward the cursor
+        const b = still ? null : ((e.target as HTMLElement)?.closest?.(".btn") as HTMLElement | null);
+        if (mag && mag !== b) { mag.style.translate = ""; mag = null; }
+        if (b) { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.38).toFixed(1)}px`; mag = b; }
         const holo = document.querySelector<HTMLElement>(".holo-card");
         if (holo && !still) { const r = holo.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
           if (Math.abs(px) < 1.2 && Math.abs(py) < 1.2) { holo.style.setProperty("--rx", `${-py * 9}deg`); holo.style.setProperty("--ry", `${px * 11}deg`); holo.style.setProperty("--sx", `${(px + 0.5) * 100}%`); } }
